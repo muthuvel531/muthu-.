@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>RedStore | Cart</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif
+        }
+
+        body {
+            background: #f4f4f4
+        }
+
+        h1 {
+            text-align: center;
+            margin: 20px;
+            color: #ff523b
+        }
+
+        .cart-container {
+            max-width: 900px;
+            margin: auto;
+            padding: 20px
+        }
+
+        .cart-item {
+            background: #fff;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, .1)
+        }
+
+        .cart-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px
+        }
+
+        .price {
+            color: #ff523b;
+            font-weight: 600
+        }
+
+        .remove-btn {
+            margin-left: auto;
+            background: red;
+            color: #fff;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 5px;
+            cursor: pointer
+        }
+
+        .total {
+            text-align: right;
+            font-size: 20px;
+            font-weight: 600
+        }
+
+        .empty {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 18px
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Your Cart</h1>
+
+    <div class="cart-container" id="cartContainer"></div>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        const cartContainer = document.getElementById("cartContainer");
+
+        function renderCart() {
+            cartContainer.innerHTML = "";
+            let total = 0;
+
+            if (cart.length === 0) {
+                cartContainer.innerHTML = `<p class="empty">Your cart is empty</p>`;
+                return;
+            }
+
+            cart.forEach((item, index) => {
+                total += item.price;
+                cartContainer.innerHTML += `
+                <div class="cart-item">
+                    <img src="${item.image}">
+                    <div>
+                        <h3>${item.name}</h3>
+                        <p class="price">₹${item.price}</p>
+                    </div>
+                    <button class="remove-btn" onclick="removeItem(${index})">
+                        Remove
+                    </button>
+                </div>
+            `;
+            });
+
+            cartContainer.innerHTML += `<div class="total">Total: ₹${total}</div>`;
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            localStorage.setItem("cart", JSON.stringify(cart));
+            renderCart();
+        }
+
+        renderCart();
+    </script>
+
+</body>
+
+</html>
